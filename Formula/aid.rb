@@ -1,32 +1,38 @@
 class Aid < Formula
   desc "Identity CLI for the Ace ID service"
   homepage "https://github.com/tab-gl/aid-cli"
-  version "2.0.0"
+  version "2.2.0"
   license "MIT"
-
-  depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/tab-gl/aid-cli/releases/download/v2.0.0/aid-aarch64-apple-darwin.bin"
-      sha256 "c65b5869961f82cd0d80984c2e95eb33dfed8efb3ed767480f4b6f8024fa43c2"
+      url "https://dl.ace-base.cc/aid/v2.2.0/aid-aarch64-apple-darwin"
+      sha256 "3f228eab2e9e3193ba0e4a33e094518d62287431219020c15b8d49039595e7e2"
     end
 
     on_intel do
-      url "https://github.com/tab-gl/aid-cli/releases/download/v2.0.0/aid-x86_64-apple-darwin.bin"
-      sha256 "a38fee1e93d2d74ec31fd07a511de7d334e22aa2ddd36f774387f44255d925f7"
+      url "https://dl.ace-base.cc/aid/v2.2.0/aid-x86_64-apple-darwin"
+      sha256 "6c693ed6f38f6c8567d4cca29482899531ae25339e8e44de5664b6148d83679c"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://dl.ace-base.cc/aid/v2.2.0/aid-aarch64-unknown-linux-gnu"
+      sha256 "78fac0822d4dbfb94b740545ebf4cd069ee1315bc6ff4b4b77bcbd71c768a014"
+    end
+
+    on_intel do
+      url "https://dl.ace-base.cc/aid/v2.2.0/aid-x86_64-unknown-linux-gnu"
+      sha256 "52ede94d94ff0bf7075068cc2a674386e8e2e3a2b194dd567f9a971478ba6a74"
     end
   end
 
   def install
-    if Hardware::CPU.arm?
-      bin.install "aid-aarch64-apple-darwin.bin" => "aid"
-    else
-      bin.install "aid-x86_64-apple-darwin.bin" => "aid"
-    end
+    bin.install Dir["aid-*"].first => "aid"
   end
 
   test do
-    assert_match "2.0.0", shell_output("#{bin}/aid --version")
+    assert_match version.to_s, shell_output("#{bin}/aid --version")
   end
 end
